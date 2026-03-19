@@ -1,0 +1,21 @@
+database:
+  path: "../DB/epacc.db"
+
+llm:
+  provider: "claude"           # "claude" or "ollama"
+  claude_model: "claude-sonnet-4-20250514"
+  ollama_model: "mistral:7b"
+  ollama_url: "http://localhost:11434"
+  confidence_auto_commit: 0.85
+  confidence_review: 0.60
+
+pipeline:
+  batch_failure_threshold: 0.10  # rollback if >10% rows fail
+  upload_dir: "./uploads"
+  rules_dir: "./rules"
+
+server:
+  host: "0.0.0.0"
+  port: 8001
+  cors_origins:
+    - "http://localhost:3000"
